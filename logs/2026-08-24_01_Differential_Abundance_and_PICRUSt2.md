@@ -119,6 +119,7 @@ linda_res <- linda(
 )
 ```
 
+* Zero handling was chosen by LinDA. `adaptive` was not set, so its default (`TRUE`) applies and `zero.handling` is ignored: LinDA tests whether sequencing depth is associated with the group and uses imputation if it is, otherwise a pseudo-count. It used a pseudo-count for GB ("Pseudo-count approach is used.") and imputation for GJ ("Imputation approach is used."), where treated samples had fewer reads than controls (Section 1). This differs from the ASV analysis, where imputation was set explicitly for both contrasts.
 * Pathway descriptions were added with `ggpicrust2::pathway_annotation(pathway = "MetaCyc")`. `ggpicrust2` was used only for these descriptions, not for the statistics. Two IDs were labelled by hand: `PWY-8190` in the GB run ("L-glutamate degradation XI (reductive Stickland reaction)") and `PWY-8154` in the GJ run ("superpathway of cholesterol degradation III (oxidase)").
 * The forest plots show the 20 pathways with the smallest FDR among those with FDR < 0.05. Points are log2FC; bars are 95% confidence intervals (log2FC ± 1.96 × SE); point size is −log10(FDR). No fold-change threshold was applied.
 * Full results were written to `figure/PICRUSt2_LinDA_GB_Control_vs_GB_Treatment.csv` and `figure/PICRUSt2_LinDA_GJ_Control_vs_GJ_Treatment.csv` (not in the repository).
